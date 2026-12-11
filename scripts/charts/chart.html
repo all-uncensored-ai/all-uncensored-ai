@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>chart</title>
+<style>
+  @font-face {
+    font-family: "Host Grotesk";
+    src: url("fonts/HostGrotesk-latin.woff2") format("woff2");
+    font-weight: 300 800;
+    font-style: normal;
+  }
+
+  /* Same tokens as the banner (assets/banner-*.png). */
+  :root {
+    --bg: #070708;
+    --ink: #F5F5F3;
+    --muted: #9A9CA1;
+    --faint: #6E7076;
+    --accent: #FFB224;
+    --accent-soft: rgba(255, 178, 36, 0.38);
+    --track: rgba(255, 255, 255, 0.075);
+    --buffer: #5C5E64;
+    --zone: rgba(255, 255, 255, 0.06);
+    --rule: rgba(255, 255, 255, 0.09);
+    --dot: #6E7076;
+    --dot-weak: #4A4C51;
+  }
+  .light {
+    --bg: #F6F6F4;
+    --ink: #0B0B0C;
+    --muted: #5C5F64;
+    --faint: #85878C;
+    --accent: #E08E00;
+    --accent-soft: rgba(224, 142, 0, 0.36);
+    --track: rgba(0, 0, 0, 0.065);
+    --buffer: #A3A5AA;
+    --zone: rgba(0, 0, 0, 0.05);
+    --rule: rgba(0, 0, 0, 0.1);
+    --dot: #85878C;
+    --dot-weak: #B4B6BA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); }
+  body {
+    width: 900px;
+    font-family: "Host Grotesk", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #card { width: 900px; padding: 40px 44px 30px; background: var(--bg); }
+
+  h1 {
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.15;
+    display: flex;
+    align-items: baseline;
+  }
+  .sub {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--muted);
+    max-width: 760px;
+  }
+  .legend {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .key { display: inline-block; flex: none; }
+  .key.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+  .key.block { width: 11px; height: 11px; background: var(--accent); }
+  .key.zone { width: 18px; height: 12px; background: var(--zone); outline: 1px solid var(--rule); }
+  .key.file { width: 18px; height: 12px; background: var(--accent); border-radius: 0 3px 3px 0; }
+  .key.over { width: 18px; height: 12px; background: var(--buffer); }
+  .key.kv { width: 18px; height: 12px; background: var(--accent-soft); }
+  .key.left { width: 18px; height: 12px; background: var(--track); }
+
+  .source {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  svg text { font-family: "Host Grotesk", sans-serif; }
+  .tick { font-size: 13px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+  .axis-title { font-size: 13.5px; fill: var(--muted); }
+  .grid { stroke: var(--rule); stroke-width: 1; shape-rendering: crispEdges; }
+  .lab-name { font-size: 14px; font-weight: 600; fill: var(--ink); }
+  .lab-note { font-size: 12.5px; fill: var(--muted); }
+  .lab-fam { font-size: 13px; fill: var(--muted); }
+  .zone-label { font-size: 13px; fill: var(--muted); }
+  .leader { stroke: var(--faint); stroke-width: 1; fill: none; }
+
+  /* Fit card */
+  .rows { margin-top: 22px; }
+  .row { display: grid; grid-template-columns: 178px minmax(0, 1fr); column-gap: 18px; padding: 13px 0 14px; border-top: 1px solid var(--rule); }
+  .row:first-child { border-top: none; }
+  .who { padding-top: 1px; }
+  .who b { display: block; font-size: 15.5px; font-weight: 600; letter-spacing: -0.005em; }
+  .who i { display: block; font-style: normal; font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .what { font-size: 14.5px; line-height: 1.3; white-space: nowrap; }
+  .what b { font-weight: 600; }
+  .what i { font-style: normal; color: var(--muted); margin-left: 8px; }
+  .what.wrap i { display: block; margin-left: 0; margin-top: 3px; }
+  .bar { position: relative; height: 16px; margin-top: 9px; }
+  .seg { position: absolute; top: 0; height: 16px; }
+  .seg.left { background: var(--track); }
+  .seg.end { border-radius: 0 4px 4px 0; }
+  .seg.over { background: var(--buffer); }
+  .seg.kv { background: var(--accent-soft); }
+  .seg.file { background: var(--accent); }
+  .budget { position: absolute; top: 0; font-size: 13px; line-height: 16px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .budget.inside { color: var(--muted); }
+  .scale { display: grid; grid-template-columns: 178px minmax(0, 1fr); column-gap: 18px; border-top: 1px solid var(--rule); padding-top: 8px; }
+  .scale .ticks { position: relative; height: 18px; }
+  .scale .ticks span { position: absolute; top: 0; transform: translateX(-50%); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .scale .ticks span:first-child { transform: none; }
+  .scale .unit { font-size: 13px; color: var(--muted); padding-top: 0; }
+</style>
+</head>
+<body>
+<div id="card"></div>
+<script>/*DATA*/</script>
+<script>
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+if (new URLSearchParams(location.search).get("theme") === "light") {
+  document.documentElement.classList.add("light");
+}
+const card = document.getElementById("card");
+
+function el(tag, attrs, parent, text) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs || {}) n.setAttribute(k, attrs[k]);
+  if (text !== undefined) n.textContent = text;
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function html(tag, cls, parent, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function header(d) {
+  const h = html("h1", "", card);
+  h.appendChild(document.createTextNode(d.title));
+  html("p", "sub", card, d.subtitle);
+}
+function legend(items) {
+  const L = html("div", "legend", card);
+  for (const [cls, text] of items) {
+    const s = html("span", "", L);
+    html("i", "key " + cls, s);
+    s.appendChild(document.createTextNode(text));
+  }
+}
+function fmt(x) { return (Math.round(x * 10) / 10).toString(); }
+
+/* ------------------------------------------------------------ scatter */
+function scatter(d) {
+  header(d);
+  legend([["dot", "One of the " + d.points.length + " computer models"],
+          ["block", "Picked by uai for an example computer"],
+          ["zone", "Skipped by Pick for me"]]);
+
+  const W = 812, H = 470;
+  const m = { l: 40, r: 8, t: 30, b: 46 };
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, style: "display:block;margin-top:14px" }, card);
+  const [x0, x1] = d.x_domain, [y0, y1] = d.y_domain;
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const plot = { x0: X(x0), x1: X(x1), y0: Y(y1), y1: Y(y0) };
+
+  // Layers, bottom to top. The zone wash sits above the label plates, so a plate
+  // inside the zone takes the zone's tint and only the dots under it disappear.
+  const gridL = el("g", {}, svg), dotL = el("g", {}, svg), leaderL = el("g", {}, svg),
+        plateL = el("g", {}, svg), zoneL = el("g", {}, svg), pickL = el("g", {}, svg), labelL = el("g", {}, svg);
+
+  // grid + ticks
+  for (let v = y0; v <= y1 + 1e-9; v += d.y_step) {
+    el("line", { x1: plot.x0, x2: plot.x1, y1: Y(v), y2: Y(v), class: "grid" }, gridL);
+    el("text", { x: plot.x0 - 10, y: Y(v) + 4.5, "text-anchor": "end", class: "tick" }, gridL, v);
+  }
+  for (let v = x0; v <= x1 + 1e-9; v += d.x_step) {
+    el("line", { x1: X(v), x2: X(v), y1: plot.y1, y2: plot.y1 + 5, class: "grid" }, gridL);
+    el("text", { x: X(v), y: plot.y1 + 21, "text-anchor": "middle", class: "tick" }, gridL, v);
+  }
+  el("text", { x: plot.x1, y: H - 4, "text-anchor": "end", class: "axis-title" }, gridL, d.x_title);
+  el("text", { x: plot.x0 - 30, y: 14, class: "axis-title" }, gridL, d.y_title);
+
+  // weak zone
+  el("rect", { x: plot.x0, y: Y(d.cut), width: plot.x1 - plot.x0, height: Y(y0) - Y(d.cut), fill: "var(--zone)" }, zoneL);
+  el("line", { x1: plot.x0, x2: plot.x1, y1: Y(d.cut), y2: Y(d.cut), stroke: "var(--faint)", "stroke-width": 1, "shape-rendering": "crispEdges" }, zoneL);
+
+  // dots
+  const marks = [];
+  for (const p of d.points) {
+    const cx = X(p.ugi), cy = Y(p.natint);
+    el("circle", { cx, cy, r: 4.5, fill: p.weak ? "var(--dot-weak)" : "var(--dot)", stroke: "var(--bg)", "stroke-width": 2 }, dotL);
+    marks.push({ x: cx, y: cy, r: 5 });
+  }
+  const pickMarks = [];
+  for (const p of d.picks) {
+    const cx = X(p.ugi), cy = Y(p.natint), s = 13;
+    el("rect", { x: cx - s / 2, y: cy - s / 2, width: s, height: s, fill: "var(--accent)", stroke: "var(--bg)", "stroke-width": 2 }, pickL);
+    pickMarks.push({ x: cx, y: cy });
+  }
+
+  // Labels are measured in the browser. Pick labels are placed by trying every
+  // order of the picks and keeping the layout with the lowest total cost; family
+  // names come after and are left out when they do not fit next to their dot.
+  let taken = [];
+  const leaders = [];
+  const plateFor = (b) => el("rect", { x: b.x - 4, y: b.y - 1, width: b.w + 8, height: b.h + 4, rx: 3, fill: "var(--bg)", "fill-opacity": 0.8 }, plateL);
+  const zt = el("text", { x: plot.x1 - 6, y: Y(d.cut) + 18, "text-anchor": "end", class: "zone-label" }, labelL, d.zone_label);
+  const zb = zt.getBBox();
+  plateFor({ x: zb.x, y: zb.y, w: zb.width, h: zb.height - 2 });
+  const base = [{ x: zb.x - 4, y: zb.y - 2, w: zb.width + 8, h: zb.height + 4 }];
+  for (const pm of pickMarks) base.push({ x: pm.x - 9, y: pm.y - 9, w: 18, h: 18 });
+
+  const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const inside = b => b.x >= plot.x0 + 2 && b.x + b.w <= plot.x1 && b.y >= plot.y0 - 22 && b.y + b.h <= plot.y1 - 2;
+  const isOwn = (mk, c) => Math.abs(mk.x - c.px) < 0.01 && Math.abs(mk.y - c.py) < 0.01;
+
+  function leaderOf(c) {
+    const nx = Math.max(c.x, Math.min(c.px, c.x + c.w)), ny = Math.max(c.y, Math.min(c.py, c.y + c.h));
+    return Math.hypot(nx - c.px, ny - c.py) > 16 ? [c.px, c.py, nx, ny] : null;
+  }
+  function segHitsBox(seg, box, pad) {
+    const [ax, ay, bx, by] = seg;
+    for (let k = 2; k <= 38; k++) {  // skip both ends: they touch the mark and the own label
+      const qx = ax + (bx - ax) * k / 40, qy = ay + (by - ay) * k / 40;
+      if (qx > box.x - pad && qx < box.x + box.w + pad && qy > box.y - pad && qy < box.y + box.h + pad) return true;
+    }
+    return false;
+  }
+  function candidates(px, py, w, h, isPick) {
+    const out = [];
+    const dists = isPick ? [12, 22, 36, 54, 76, 100, 130, 160, 190, 220] : [8, 12];
+    const dirs = isPick ? [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]]
+                        : [[1, 0], [-1, 0], [0, -1], [0, 1]];
+    for (const dist of dists) for (const [dx, dy] of dirs) {
+      let bx, by;
+      if (dx > 0) bx = px + dist; else if (dx < 0) bx = px - dist - w; else bx = px - w / 2;
+      if (dy > 0) by = py + (dx ? dist * 0.8 : dist - 2); else if (dy < 0) by = py - (dx ? dist * 0.8 : dist - 2) - h; else by = py - h / 2;
+      out.push({ x: bx, y: by, w, h, dist, dx, dy, px, py });
+      if (isPick && dy !== 0 && dx === 0) {  // above or below: also slide the box sideways
+        for (let f = 0; f <= 1.001; f += 0.1) out.push({ x: px - w * f, y: by, w, h, dist: dist + 6, dx, dy, px, py });
+        out.push({ x: plot.x0 + 6, y: by, w, h, dist: dist + 6, dx, dy, px, py });
+        out.push({ x: plot.x1 - w - 4, y: by, w, h, dist: dist + 6, dx, dy, px, py });
+      }
+    }
+    return out;
+  }
+  function cost(c, isPick) {
+    const box = { x: c.x - 3, y: c.y - 2, w: c.w + 6, h: c.h + 4 };
+    if (!inside(box) || taken.some(t => overlap(t, box))) return Infinity;
+    // labels never sit on a leader line, and leader lines never run through a label
+    if (leaders.some(seg => segHitsBox(seg, box, 3))) return Infinity;
+    const own = leaderOf(c);
+    const throughLabel = own && taken.some(t => segHitsBox(own, t, 2)) ? 1 : 0;
+    // a pick above the zone keeps its label above the zone too, so it never reads as skipped
+    if (isPick && c.py < Y(d.cut) && box.y + box.h > Y(d.cut) - 1) return Infinity;
+    const covered = marks.filter(mk => !isOwn(mk, c) &&
+      mk.x > box.x - 7 && mk.x < box.x + box.w + 7 && mk.y > box.y - 7 && mk.y < box.y + box.h + 7).length;
+    if (!isPick) {
+      // a family name must sit clearly closer to its own dot than to any other dot,
+      // and its dot must not be under another label
+      if (covered > 0) return Infinity;
+      if (taken.some(t => c.px > t.x - 7 && c.px < t.x + t.w + 7 && c.py > t.y - 7 && c.py < t.y + t.h + 7)) return Infinity;
+      const dist = (mx, my) => Math.hypot(Math.max(c.x - mx, 0, mx - c.x - c.w), Math.max(c.y - my, 0, my - c.y - c.h));
+      const own = dist(c.px, c.py);
+      const other = Math.min(...marks.filter(mk => !isOwn(mk, c)).map(mk => dist(mk.x, mk.y)));
+      if (other < own + 10) return Infinity;
+      return c.dist + (c.dy !== 0 ? 2 : 0);
+    }
+    // a leader line that runs over other dots is as bad as a label on them
+    let crossed = 0;
+    const nx = Math.max(c.x, Math.min(c.px, c.x + c.w)), ny = Math.max(c.y, Math.min(c.py, c.y + c.h));
+    const len = Math.hypot(nx - c.px, ny - c.py);
+    if (len > 16) {
+      for (const mk of marks) {
+        if (isOwn(mk, c)) continue;
+        const t = Math.max(0, Math.min(1, ((mk.x - c.px) * (nx - c.px) + (mk.y - c.py) * (ny - c.py)) / (len * len)));
+        if (Math.hypot(mk.x - (c.px + t * (nx - c.px)), mk.y - (c.py + t * (ny - c.py))) < 7) crossed++;
+      }
+    }
+    if (len > 220) return Infinity;
+    return Math.max(c.dist, len) + (covered + crossed) * 30 + throughLabel * 80 + (c.dy !== 0 && c.dx !== 0 ? 4 : 0) + (c.dy !== 0 && !c.dx ? 2 : 0);
+  }
+  const boxOf = c => ({ x: c.x - 3, y: c.y - 2, w: c.w + 6, h: c.h + 4 });
+  function bestFor(lab) {
+    let best = null, bestCost = Infinity;
+    for (const [px, py] of lab.anchors) for (const c of candidates(px, py, lab.w, lab.h, lab.isPick)) {
+      const k = cost(c, lab.isPick);
+      if (k < bestCost) { bestCost = k; best = c; }
+    }
+    return [best, bestCost];
+  }
+  // Long model names break after a hyphen or underscore near the middle.
+  function splitName(name) {
+    if (name.length <= 30) return [name];
+    let best = -1;
+    for (let i = 1; i < name.length - 1; i++) {
+      if ("-_".includes(name[i]) && (best < 0 || Math.abs(i - name.length / 2) < Math.abs(best - name.length / 2))) best = i;
+    }
+    return best < 0 ? [name] : [name.slice(0, best + 1), name.slice(best + 1)];
+  }
+  function makeLabel(name, note, anchors, isPick) {
+    const grp = el("g", {}, labelL);
+    const lines = [];
+    for (const part of isPick ? splitName(name) : [name]) {
+      lines.push({ t: el("text", { class: isPick ? "lab-name" : "lab-fam" }, grp, part), lh: isPick ? 15 : 14 });
+    }
+    if (note) lines.push({ t: el("text", { class: "lab-note" }, grp, note), lh: 15 });
+    const w = Math.max(...lines.map(l => l.t.getBBox().width));
+    const h = lines.reduce((sum, l) => sum + l.lh, 0);
+    return { grp, lines, w, h, anchors, isPick };
+  }
+  function draw(lab, c) {
+    if (!c) { lab.grp.remove(); return; }
+    const right = c.dx < 0;
+    const ax = right ? c.x + c.w : (c.dx === 0 && Math.abs(c.x + c.w / 2 - c.px) < 1 ? c.x + c.w / 2 : c.x);
+    const anchor = right ? "end" : (ax === c.x ? "start" : "middle");
+    let y = c.y;
+    for (const l of lab.lines) {
+      l.t.setAttribute("x", ax); l.t.setAttribute("text-anchor", anchor); l.t.setAttribute("y", y + 12);
+      y += l.lh;
+    }
+    plateFor(c);
+    const nx = Math.max(c.x, Math.min(c.px, c.x + c.w)), ny = Math.max(c.y, Math.min(c.py, c.y + c.h));
+    const gap = Math.hypot(nx - c.px, ny - c.py);
+    if (lab.isPick && gap > 16) {
+      const ux = (nx - c.px) / gap, uy = (ny - c.py) / gap;
+      el("line", { x1: c.px + ux * 10, y1: c.py + uy * 10, x2: nx - ux * 3, y2: ny - uy * 3, class: "leader" }, leaderL);
+      leaders.push([c.px, c.py, nx, ny]);
+    }
+  }
+  function perms(a) {
+    if (a.length <= 1) return [a];
+    const out = [];
+    a.forEach((x, i) => { for (const r of perms(a.slice(0, i).concat(a.slice(i + 1)))) out.push([x].concat(r)); });
+    return out;
+  }
+
+  const pickLabs = d.picks.map(p => makeLabel(p.name, p.note, [[X(p.ugi), Y(p.natint)]], true));
+  let bestLayout = null, bestTotal = Infinity;
+  for (const order of perms(pickLabs.map((_, i) => i))) {
+    taken = base.slice();
+    leaders.length = 0;
+    let total = 0;
+    const layout = [];
+    for (const i of order) {
+      const [c, k] = bestFor(pickLabs[i]);
+      total += c ? k : 1e6;
+      layout[i] = c;
+      if (c) { taken.push(boxOf(c)); const sg = leaderOf(c); if (sg) leaders.push(sg); }
+    }
+    if (total < bestTotal) { bestTotal = total; bestLayout = layout; }
+  }
+  taken = base.slice();
+  leaders.length = 0;
+  pickLabs.forEach((lab, i) => { draw(lab, bestLayout[i]); if (bestLayout[i]) taken.push(boxOf(bestLayout[i])); });
+
+  let named = 0;
+  for (const f of d.families) {
+    const lab = makeLabel(f.label, null, f.dots.map(q => [X(q[0]), Y(q[1])]), false);
+    const [c] = named < d.max_families ? bestFor(lab) : [null];
+    draw(lab, c);
+    if (c) { taken.push(boxOf(c)); named++; }
+  }
+
+  html("p", "source", card, d.source);
+}
+
+/* ------------------------------------------------------------ fit card */
+function fitcard(d) {
+  header(d);
+  legend(d.legend);
+  const rows = html("div", "rows", card);
+  const max = d.scale_max;
+  for (const r of d.rows) {
+    const row = html("div", "row", rows);
+    const who = html("div", "who", row);
+    html("b", "", who, r.computer);
+    html("i", "", who, r.detail);
+    const what = html("div", "", row);
+    const line = html("div", "what", what);
+    if (r.name) {
+      html("b", "", line, r.name);
+      html("i", "", line, r.facts);
+      if (line.scrollWidth > line.clientWidth + 1) line.classList.add("wrap");
+    } else {
+      html("i", "", line, "Nothing in the list fits.");
+    }
+    const bar = html("div", "bar", what);
+    const pct = v => (v / max * 100) + "%";
+    const budget = r.budget_gb;
+    // segments from the baseline: file, buffers or margin, chat memory, then what is not used
+    const parts = [];
+    if (r.size_gb) {
+      parts.push(["file", r.size_gb], ["over", r.overhead_gb]);
+      if (r.kv_gb) parts.push(["kv", r.kv_gb]);
+    }
+    const used = parts.reduce((s, p) => s + p[1], 0);
+    if (budget - used > 0.005) parts.push(["left", budget - used]);
+    let at = 0;
+    parts.forEach(([cls, v], i) => {
+      const seg = html("div", "seg " + cls + (i === parts.length - 1 ? " end" : ""), bar);
+      const gap = i === 0 ? 0 : 2;  // a 2px surface gap between touching segments
+      seg.style.left = `calc(${pct(at)} + ${gap}px)`;
+      seg.style.width = `max(1px, calc(${pct(v)} - ${gap}px))`;
+      at += v;
+    });
+    const b = html("span", "budget", bar, fmt(budget) + " GB budget");
+    // outside the track when there is room, else inside at its right end
+    const barW = bar.getBoundingClientRect().width;
+    const endPx = budget / max * barW;
+    const bw = b.getBoundingClientRect().width;
+    if (endPx + 10 + bw <= barW) { b.style.left = (endPx + 10) + "px"; }
+    else { b.style.left = (endPx - bw - 8) + "px"; b.classList.add("inside"); }
+  }
+  const sc = html("div", "scale", card);
+  html("div", "unit", sc, "Memory, GB");
+  const ticks = html("div", "ticks", sc);
+  for (let v = 0; v <= max + 1e-9; v += d.scale_step) {
+    const t = html("span", "", ticks, v);
+    t.style.left = (v / max * 100) + "%";
+    if (v === max) t.style.transform = "translateX(-100%)";
+  }
+  html("p", "source", card, d.source);
+}
+
+document.fonts.ready.then(() => {
+  if (DATA.kind === "scatter") scatter(DATA); else fitcard(DATA);
+  window.READY = true;
+});
+</script>
+</body>
+</html>

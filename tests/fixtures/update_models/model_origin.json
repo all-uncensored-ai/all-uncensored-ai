@@ -1,0 +1,1 @@
+{"id": "bart/Origin-9B-GGUF", "tags": ["gguf", "base_model:quantized:Qwen/Origin-9B"], "createdAt": "2026-11-02T10:00:00.000Z", "downloads": 700000, "likes": 50, "siblings": [{"rfilename": "Origin-9B-Q4_K_M.gguf", "size": 5500000000}, {"rfilename": "Origin-9B-Q3_K_M.gguf", "size": 4500000000}]}

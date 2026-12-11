@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The 4K trap</title>
+<link rel="stylesheet" href="diagram.css">
+<style>
+  .canvas { padding: 44px 48px 40px; }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .lede {
+    margin-top: 6px;
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .row { margin-top: 40px; }
+  .row + .row { margin-top: 34px; }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  .head .who { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .head .who span { font-weight: 400; color: var(--muted); margin-left: 10px; font-size: 17px; letter-spacing: 0; }
+  .head .amount { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+
+  svg { display: block; overflow: visible; }
+  .note { font-size: 15px; fill: var(--muted); font-family: "Host Grotesk", sans-serif; }
+
+  .axis { margin-top: 30px; }
+  .axis text { font-size: 16px; fill: var(--muted); font-family: "Host Grotesk", sans-serif; }
+
+  .foot {
+    margin-top: 26px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>How much of a long chat the model remembers</h1>
+  <p class="lede">The same chat, 24,000 words long. The newest message is on the right.</p>
+
+  <div class="row">
+    <div class="head">
+      <div class="who">Ollama default<span>4,096 tokens on GPUs under 24 GB</span></div>
+      <div class="amount">about 3,000 words</div>
+    </div>
+    <svg id="t1" width="904" height="58"></svg>
+  </div>
+
+  <div class="row">
+    <div class="head">
+      <div class="who">my-ai on a 12 GB card<span>32,768 tokens</span></div>
+      <div class="amount">about 24,000 words</div>
+    </div>
+    <svg id="t2" width="904" height="30"></svg>
+  </div>
+
+  <svg class="axis" id="axis" width="904" height="40"></svg>
+
+  <p class="foot">Words are estimated at 3,000 words per 4,096 tokens. The 32,768 tokens were measured with Qwen3.5-9B-heretic-v2<br>Q4_K_M on an RTX 3060 12 GB (Windows 11, Ollama 0.40.21). uai sets 8K to 64K, by the memory left after the model loads.</p>
+</div>
+
+<script>
+  if (new URLSearchParams(location.search).get("theme") === "light") {
+    document.documentElement.classList.add("light");
+  }
+
+  // The chat is drawn as lines of word-shaped bars, the same chat in both rows.
+  const W = 904, CURSOR = 15, GAP = 8;
+  const trackEnd = W - CURSOR - GAP;           // x where the newest word ends
+  const LINES = 2, H = 9, LINE_GAP = 7;
+  function rng(seed) {
+    return () => {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function words() {
+    const out = [];
+    for (let line = 0; line < LINES; line++) {
+      const rand = rng(7 + line * 31);
+      let x = 0;
+      while (x < trackEnd) {
+        const w = Math.round(5 + rand() * 26);
+        out.push({ x, y: line * (H + LINE_GAP), w: Math.min(w, trackEnd - x) });
+        x += w + 5;
+      }
+    }
+    return out;
+  }
+  function track(svg, rememberFrom, notes) {
+    const css = getComputedStyle(document.documentElement);
+    const ink = css.getPropertyValue("--ink"), faint = css.getPropertyValue("--faint");
+    const line = css.getPropertyValue("--line"), accent = css.getPropertyValue("--accent");
+    const h = LINES * H + (LINES - 1) * LINE_GAP;
+    let s = "";
+    for (const w of words()) {
+      s += `<rect x="${w.x}" y="${w.y}" width="${w.w}" height="${H}" fill="${w.x >= rememberFrom ? ink : faint}"/>`;
+    }
+    s += `<rect x="${W - CURSOR}" y="-3" width="${CURSOR}" height="${h + 6}" fill="${accent}"/>`;
+    if (notes) {
+      const b = rememberFrom - 6;
+      s += `<path d="M${b} -8 V${h + 22}" stroke="${ink}" stroke-width="1.5" fill="none"/>`;
+      s += `<path d="M0 ${h + 15} H${b - 10}" stroke="${line}" stroke-width="1.5" fill="none"/>`;
+      s += `<text class="note" x="${(b - 10) / 2}" y="${h + 37}" text-anchor="middle">Forgotten: about 21,000 words, including how the chat started</text>`;
+    }
+    svg.innerHTML = s;
+  }
+  // 3,000 of 24,000 words is the last eighth of the chat.
+  track(document.getElementById("t1"), trackEnd * 7 / 8, true);
+  track(document.getElementById("t2"), 0, false);
+
+  // Axis: words back from the newest message, at their true positions.
+  const css = getComputedStyle(document.documentElement);
+  const line = css.getPropertyValue("--line");
+  let a = `<path d="M0 0 H${W}" stroke="${line}" stroke-width="1.5"/>`;
+  for (const n of [24000, 18000, 12000, 6000, 3000]) {
+    const x = trackEnd * (1 - n / 24000);
+    const anchor = n === 24000 ? "start" : "middle";
+    const text = n === 24000 ? "24,000 words ago" : n.toLocaleString("en-US");
+    a += `<path d="M${x} 0 V7" stroke="${line}" stroke-width="1.5"/>`;
+    a += `<text x="${x}" y="30" text-anchor="${anchor}">${text}</text>`;
+  }
+  a += `<path d="M${W - CURSOR / 2} 0 V7" stroke="${line}" stroke-width="1.5"/>`;
+  a += `<text x="${W}" y="30" text-anchor="end">Now</text>`;
+  document.getElementById("axis").innerHTML = a;
+</script>
+</body>
+</html>

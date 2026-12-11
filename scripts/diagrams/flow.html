@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How uai works</title>
+<link rel="stylesheet" href="diagram.css">
+<style>
+  .canvas { height: 590px; }
+  .mark.wide { width: 40px; margin-left: -20px; }
+
+  svg.rails { position: absolute; inset: 0; overflow: visible; }
+  svg.rails path { fill: none; stroke: var(--line); stroke-width: 1.5; }
+
+  /* Step markers: small squares, like the banner's cursor block but empty until the end. */
+  .mark {
+    position: absolute;
+    width: 30px; height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 1.5px solid var(--ink);
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 600;
+  }
+  .cursor {
+    position: absolute;
+    width: 20px; height: 38px;
+    margin: -19px 0 0 -10px;
+    background: var(--accent);
+  }
+
+  .step { position: absolute; }
+</style>
+</head>
+<body>
+<div class="canvas" id="c">
+  <svg class="rails" width="1000" height="590" id="rails"></svg>
+
+  <!-- Row 1 -->
+  <div class="mark" style="left:63px; top:70px">1</div>
+  <div class="step" style="left:48px; top:102px; width:200px">
+    <div class="label">Check your computer</div>
+    <div class="detail">GPU, VRAM, RAM and free disk</div>
+  </div>
+
+  <div class="mark wide" style="left:332px; top:70px">2A</div>
+  <div class="step" style="left:312px; top:102px; width:290px">
+    <div class="label">Pick for me</div>
+    <div class="detail">The strongest model that fits, from the ranked list</div>
+  </div>
+
+  <div class="mark wide" style="left:332px; top:212px">2B</div>
+  <div class="step" style="left:312px; top:244px; width:290px">
+    <div class="label">Pick it yourself</div>
+    <div class="detail">On 0xcodila.com/uncensored-ai. If it is too big, uai offers the closest fit.</div>
+  </div>
+
+  <div class="mark" style="left:713px; top:70px">3</div>
+  <div class="step" style="left:698px; top:102px; width:230px">
+    <div class="label">Install Ollama</div>
+    <div class="detail">Official installer, only if Ollama is missing</div>
+  </div>
+
+  <!-- Row 2 -->
+  <div class="mark" style="left:63px; top:400px">4</div>
+  <div class="step" style="left:48px; top:432px; width:200px">
+    <div class="label">Download the model</div>
+    <div class="detail">The best quant that fits, Q4_K_M first</div>
+  </div>
+
+  <div class="mark" style="left:300px; top:400px">5</div>
+  <div class="step" style="left:285px; top:432px; width:215px">
+    <div class="label">Tune it as my-ai</div>
+    <div class="detail">Context sized to your memory, plus a system prompt</div>
+  </div>
+
+  <div class="mark" style="left:537px; top:400px">6</div>
+  <div class="step" style="left:522px; top:432px; width:220px">
+    <div class="label">Test the speed</div>
+    <div class="detail">Under 5 tokens/s, it offers a smaller model. Run <b>uai test</b> for the <span style="white-space:nowrap">20-question</span> refusal check.</div>
+  </div>
+
+  <div class="cursor" style="left:774px; top:400px"></div>
+  <div class="step" style="left:759px; top:432px; width:200px">
+    <div class="label">Chat, offline</div>
+    <div class="detail"><b>ollama run my-ai</b> or my-ai in the Ollama app</div>
+  </div>
+</div>
+
+<script>
+  if (new URLSearchParams(location.search).get("theme") === "light") {
+    document.documentElement.classList.add("light");
+  }
+  // Rails: row 1 forks into A and B and joins again before step 3,
+  // then wraps to row 2 like a line of text in a terminal.
+  const r = 14; // corner radius
+  const y1 = 70, yB = 212, y2 = 400, xWrap = 960, yGap = 352, xBack = 26;
+  const paths = [
+    `M63 ${y1} H713`,
+    // fork to B and back
+    `M170 ${y1} H${270 - r} Q270 ${y1} 270 ${y1 + r} V${yB - r} Q270 ${yB} ${270 + r} ${yB} H${640 - r}
+     Q640 ${yB} 640 ${yB - r} V${y1 + r} Q640 ${y1} ${640 + r} ${y1}`,
+    // wrap from row 1 to row 2
+    `M713 ${y1} H${xWrap - r} Q${xWrap} ${y1} ${xWrap} ${y1 + r} V${yGap - r} Q${xWrap} ${yGap} ${xWrap - r} ${yGap}
+     H${xBack + r} Q${xBack} ${yGap} ${xBack} ${yGap + r} V${y2 - r} Q${xBack} ${y2} ${xBack + r} ${y2} H63`,
+    `M63 ${y2} H774`,
+  ];
+  document.getElementById("rails").innerHTML = paths.map(d => `<path d="${d}"/>`).join("");
+</script>
+</body>
+</html>

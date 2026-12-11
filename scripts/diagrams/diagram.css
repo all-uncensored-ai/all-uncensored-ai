@@ -1,0 +1,54 @@
+/* Shared look for the README diagrams. Same palette and type as assets/banner-*.png. */
+@font-face {
+  font-family: "Host Grotesk";
+  src: url("fonts/HostGrotesk-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+}
+
+:root {
+  --bg: #070708;
+  --ink: #F5F5F3;
+  --muted: #9A9CA1;
+  --faint: #2A2B2F;
+  --line: #4A4C51;
+  --accent: #FFB224;
+}
+.light {
+  --bg: #F6F6F4;
+  --ink: #0B0B0C;
+  --muted: #5C5F64;
+  --faint: #DCDCD8;
+  --line: #A9ABAF;
+  --accent: #EE9B00;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  font-family: "Host Grotesk", sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.canvas {
+  position: relative;
+  width: 1000px;
+  background: var(--bg);
+}
+
+.label {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.detail {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--muted);
+}
+.detail b { font-weight: 500; color: var(--ink); white-space: nowrap; }

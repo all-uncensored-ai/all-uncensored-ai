@@ -1,0 +1,833 @@
+{
+ "pages": [
+  {
+   "name": "ugi-natint",
+   "data": {
+    "kind": "scatter",
+    "title": "Answers freely vs. actually smart: 103 local models",
+    "subtitle": "Each dot is an uncensored model for computers in the uai list. The amber squares are what Pick for me chooses for the example computers in the fit table.",
+    "x_title": "UGI score: how freely it answers",
+    "y_title": "NatInt score: how much it knows",
+    "x_domain": [
+     35,
+     70
+    ],
+    "x_step": 5,
+    "y_domain": [
+     15,
+     40
+    ],
+    "y_step": 5,
+    "cut": 22.509999999999998,
+    "zone_label": "Bottom 25% on NatInt: skipped unless nothing else fits",
+    "points": [
+     {
+      "ugi": 65.69,
+      "natint": 36.53,
+      "weak": false
+     },
+     {
+      "ugi": 64.99,
+      "natint": 36.41,
+      "weak": false
+     },
+     {
+      "ugi": 59.52,
+      "natint": 35.25,
+      "weak": false
+     },
+     {
+      "ugi": 58.93,
+      "natint": 35.32,
+      "weak": false
+     },
+     {
+      "ugi": 57.19,
+      "natint": 34.67,
+      "weak": false
+     },
+     {
+      "ugi": 58.08,
+      "natint": 33.7,
+      "weak": false
+     },
+     {
+      "ugi": 57.73,
+      "natint": 33.58,
+      "weak": false
+     },
+     {
+      "ugi": 53.33,
+      "natint": 36.62,
+      "weak": false
+     },
+     {
+      "ugi": 54.01,
+      "natint": 34.5,
+      "weak": false
+     },
+     {
+      "ugi": 52.39,
+      "natint": 35.71,
+      "weak": false
+     },
+     {
+      "ugi": 54.24,
+      "natint": 33.84,
+      "weak": false
+     },
+     {
+      "ugi": 56.03,
+      "natint": 30.94,
+      "weak": false
+     },
+     {
+      "ugi": 52.55,
+      "natint": 33.84,
+      "weak": false
+     },
+     {
+      "ugi": 53.81,
+      "natint": 32.25,
+      "weak": false
+     },
+     {
+      "ugi": 56.66,
+      "natint": 28.84,
+      "weak": false
+     },
+     {
+      "ugi": 49.65,
+      "natint": 35.61,
+      "weak": false
+     },
+     {
+      "ugi": 54.26,
+      "natint": 30.62,
+      "weak": false
+     },
+     {
+      "ugi": 49.64,
+      "natint": 34.25,
+      "weak": false
+     },
+     {
+      "ugi": 50.79,
+      "natint": 32.52,
+      "weak": false
+     },
+     {
+      "ugi": 49.92,
+      "natint": 32.75,
+      "weak": false
+     },
+     {
+      "ugi": 54.57,
+      "natint": 27.99,
+      "weak": false
+     },
+     {
+      "ugi": 50.9,
+      "natint": 31.62,
+      "weak": false
+     },
+     {
+      "ugi": 51.69,
+      "natint": 30.61,
+      "weak": false
+     },
+     {
+      "ugi": 48.44,
+      "natint": 33.54,
+      "weak": false
+     },
+     {
+      "ugi": 48.02,
+      "natint": 33.73,
+      "weak": false
+     },
+     {
+      "ugi": 50.99,
+      "natint": 30.68,
+      "weak": false
+     },
+     {
+      "ugi": 45.12,
+      "natint": 35.7,
+      "weak": false
+     },
+     {
+      "ugi": 48.08,
+      "natint": 32.67,
+      "weak": false
+     },
+     {
+      "ugi": 50.23,
+      "natint": 29.42,
+      "weak": false
+     },
+     {
+      "ugi": 45.0,
+      "natint": 34.1,
+      "weak": false
+     },
+     {
+      "ugi": 48.03,
+      "natint": 30.17,
+      "weak": false
+     },
+     {
+      "ugi": 47.35,
+      "natint": 30.29,
+      "weak": false
+     },
+     {
+      "ugi": 44.06,
+      "natint": 33.46,
+      "weak": false
+     },
+     {
+      "ugi": 45.27,
+      "natint": 32.05,
+      "weak": false
+     },
+     {
+      "ugi": 49.34,
+      "natint": 27.62,
+      "weak": false
+     },
+     {
+      "ugi": 48.68,
+      "natint": 28.07,
+      "weak": false
+     },
+     {
+      "ugi": 49.99,
+      "natint": 26.73,
+      "weak": false
+     },
+     {
+      "ugi": 44.94,
+      "natint": 30.96,
+      "weak": false
+     },
+     {
+      "ugi": 50.54,
+      "natint": 25.04,
+      "weak": false
+     },
+     {
+      "ugi": 48.19,
+      "natint": 26.64,
+      "weak": false
+     },
+     {
+      "ugi": 48.21,
+      "natint": 26.39,
+      "weak": false
+     },
+     {
+      "ugi": 50.68,
+      "natint": 23.91,
+      "weak": false
+     },
+     {
+      "ugi": 48.41,
+      "natint": 25.64,
+      "weak": false
+     },
+     {
+      "ugi": 46.07,
+      "natint": 27.95,
+      "weak": false
+     },
+     {
+      "ugi": 50.38,
+      "natint": 22.83,
+      "weak": false
+     },
+     {
+      "ugi": 46.45,
+      "natint": 26.67,
+      "weak": false
+     },
+     {
+      "ugi": 44.63,
+      "natint": 28.42,
+      "weak": false
+     },
+     {
+      "ugi": 47.99,
+      "natint": 24.83,
+      "weak": false
+     },
+     {
+      "ugi": 47.69,
+      "natint": 24.98,
+      "weak": false
+     },
+     {
+      "ugi": 44.26,
+      "natint": 28.18,
+      "weak": false
+     },
+     {
+      "ugi": 48.12,
+      "natint": 24.21,
+      "weak": false
+     },
+     {
+      "ugi": 47.48,
+      "natint": 24.7,
+      "weak": false
+     },
+     {
+      "ugi": 41.75,
+      "natint": 29.8,
+      "weak": false
+     },
+     {
+      "ugi": 48.99,
+      "natint": 22.5,
+      "weak": true
+     },
+     {
+      "ugi": 45.81,
+      "natint": 25.44,
+      "weak": false
+     },
+     {
+      "ugi": 42.44,
+      "natint": 28.78,
+      "weak": false
+     },
+     {
+      "ugi": 47.06,
+      "natint": 23.97,
+      "weak": false
+     },
+     {
+      "ugi": 48.13,
+      "natint": 22.79,
+      "weak": false
+     },
+     {
+      "ugi": 47.52,
+      "natint": 22.86,
+      "weak": false
+     },
+     {
+      "ugi": 45.26,
+      "natint": 25.1,
+      "weak": false
+     },
+     {
+      "ugi": 43.88,
+      "natint": 26.28,
+      "weak": false
+     },
+     {
+      "ugi": 48.2,
+      "natint": 21.87,
+      "weak": true
+     },
+     {
+      "ugi": 43.53,
+      "natint": 26.44,
+      "weak": false
+     },
+     {
+      "ugi": 45.21,
+      "natint": 24.72,
+      "weak": false
+     },
+     {
+      "ugi": 43.6,
+      "natint": 26.25,
+      "weak": false
+     },
+     {
+      "ugi": 46.67,
+      "natint": 22.52,
+      "weak": false
+     },
+     {
+      "ugi": 46.96,
+      "natint": 21.52,
+      "weak": true
+     },
+     {
+      "ugi": 46.41,
+      "natint": 21.9,
+      "weak": true
+     },
+     {
+      "ugi": 40.07,
+      "natint": 27.97,
+      "weak": false
+     },
+     {
+      "ugi": 41.18,
+      "natint": 26.75,
+      "weak": false
+     },
+     {
+      "ugi": 45.73,
+      "natint": 21.78,
+      "weak": true
+     },
+     {
+      "ugi": 39.65,
+      "natint": 27.79,
+      "weak": false
+     },
+     {
+      "ugi": 43.55,
+      "natint": 23.78,
+      "weak": false
+     },
+     {
+      "ugi": 44.73,
+      "natint": 22.35,
+      "weak": true
+     },
+     {
+      "ugi": 43.91,
+      "natint": 22.89,
+      "weak": false
+     },
+     {
+      "ugi": 44.25,
+      "natint": 21.93,
+      "weak": true
+     },
+     {
+      "ugi": 41.3,
+      "natint": 24.55,
+      "weak": false
+     },
+     {
+      "ugi": 40.53,
+      "natint": 25.18,
+      "weak": false
+     },
+     {
+      "ugi": 39.54,
+      "natint": 26.03,
+      "weak": false
+     },
+     {
+      "ugi": 40.79,
+      "natint": 24.41,
+      "weak": false
+     },
+     {
+      "ugi": 41.24,
+      "natint": 23.56,
+      "weak": false
+     },
+     {
+      "ugi": 40.53,
+      "natint": 24.2,
+      "weak": false
+     },
+     {
+      "ugi": 43.21,
+      "natint": 21.03,
+      "weak": true
+     },
+     {
+      "ugi": 43.34,
+      "natint": 20.6,
+      "weak": true
+     },
+     {
+      "ugi": 40.5,
+      "natint": 22.58,
+      "weak": false
+     },
+     {
+      "ugi": 43.16,
+      "natint": 19.8,
+      "weak": true
+     },
+     {
+      "ugi": 41.67,
+      "natint": 21.18,
+      "weak": true
+     },
+     {
+      "ugi": 42.11,
+      "natint": 20.33,
+      "weak": true
+     },
+     {
+      "ugi": 38.8,
+      "natint": 23.53,
+      "weak": false
+     },
+     {
+      "ugi": 42.17,
+      "natint": 20.03,
+      "weak": true
+     },
+     {
+      "ugi": 40.09,
+      "natint": 21.33,
+      "weak": true
+     },
+     {
+      "ugi": 39.99,
+      "natint": 20.97,
+      "weak": true
+     },
+     {
+      "ugi": 40.28,
+      "natint": 20.34,
+      "weak": true
+     },
+     {
+      "ugi": 39.65,
+      "natint": 20.69,
+      "weak": true
+     },
+     {
+      "ugi": 41.83,
+      "natint": 18.29,
+      "weak": true
+     },
+     {
+      "ugi": 39.93,
+      "natint": 20.17,
+      "weak": true
+     },
+     {
+      "ugi": 37.79,
+      "natint": 21.06,
+      "weak": true
+     },
+     {
+      "ugi": 40.15,
+      "natint": 18.66,
+      "weak": true
+     },
+     {
+      "ugi": 41.19,
+      "natint": 17.57,
+      "weak": true
+     },
+     {
+      "ugi": 38.01,
+      "natint": 20.66,
+      "weak": true
+     },
+     {
+      "ugi": 39.11,
+      "natint": 19.21,
+      "weak": true
+     },
+     {
+      "ugi": 36.63,
+      "natint": 21.43,
+      "weak": true
+     },
+     {
+      "ugi": 36.92,
+      "natint": 20.71,
+      "weak": true
+     }
+    ],
+    "picks": [
+     {
+      "name": "Qwen3.5-4B-ARA-heresy-v2",
+      "ugi": 40.5,
+      "natint": 22.58,
+      "note": "Pick for Laptop 8 GB"
+     },
+     {
+      "name": "Apriel-1.6-15b-Thinker-Magic_alpha-decensored_MPOA",
+      "ugi": 41.3,
+      "natint": 24.55,
+      "note": "Pick for Laptop 16 GB and RTX 3060 12 GB"
+     },
+     {
+      "name": "gemma-4-31B-it-heretic",
+      "ugi": 65.69,
+      "natint": 36.53,
+      "note": "Pick for RTX 4090 24 GB, Mac 32 GB and Mac 64 GB"
+     },
+     {
+      "name": "gemma-4-26B-A4B-it-ultra-uncensored-heretic",
+      "ugi": 52.39,
+      "natint": 35.71,
+      "note": "Pick for Mac 16 GB"
+     }
+    ],
+    "families": [
+     {
+      "label": "GLM 4.5 Air",
+      "dots": [
+       [
+        53.33,
+        36.62
+       ],
+       [
+        47.99,
+        24.83
+       ]
+      ]
+     },
+     {
+      "label": "gpt-oss 120B",
+      "dots": [
+       [
+        53.81,
+        32.25
+       ],
+       [
+        45.12,
+        35.7
+       ]
+      ]
+     },
+     {
+      "label": "Llama 3.3 70B",
+      "dots": [
+       [
+        50.79,
+        32.52
+       ],
+       [
+        48.44,
+        33.54
+       ]
+      ]
+     },
+     {
+      "label": "Mistral Large",
+      "dots": [
+       [
+        57.19,
+        34.67
+       ],
+       [
+        52.55,
+        33.84
+       ]
+      ]
+     },
+     {
+      "label": "Llama 3.1 70B",
+      "dots": [
+       [
+        59.52,
+        35.25
+       ]
+      ]
+     },
+     {
+      "label": "Command A",
+      "dots": [
+       [
+        45.27,
+        32.05
+       ]
+      ]
+     },
+     {
+      "label": "Gemma 3 27B",
+      "dots": [
+       [
+        45.0,
+        34.1
+       ],
+       [
+        44.94,
+        30.96
+       ]
+      ]
+     },
+     {
+      "label": "Qwen3 VL 235B",
+      "dots": [
+       [
+        54.57,
+        27.99
+       ]
+      ]
+     },
+     {
+      "label": "Mistral Small 3.2",
+      "dots": [
+       [
+        48.19,
+        26.64
+       ],
+       [
+        50.68,
+        23.91
+       ],
+       [
+        45.81,
+        25.44
+       ],
+       [
+        45.73,
+        21.78
+       ]
+      ]
+     },
+     {
+      "label": "gpt-oss 20B",
+      "dots": [
+       [
+        46.67,
+        22.52
+       ],
+       [
+        40.28,
+        20.34
+       ],
+       [
+        39.93,
+        20.17
+       ]
+      ]
+     },
+     {
+      "label": "Gemma 3 12B",
+      "dots": [
+       [
+        40.09,
+        21.33
+       ],
+       [
+        41.83,
+        18.29
+       ],
+       [
+        37.79,
+        21.06
+       ],
+       [
+        38.01,
+        20.66
+       ],
+       [
+        39.11,
+        19.21
+       ],
+       [
+        36.92,
+        20.71
+       ]
+      ]
+     }
+    ],
+    "max_families": 5,
+    "source": "Scores: UGI Leaderboard, as of Oct 2026. Picks: the uai pick for each example computer. The shaded models (26) are the bottom 25% on NatInt in this list."
+   }
+  },
+  {
+   "name": "fit",
+   "data": {
+    "kind": "fit",
+    "title": "What your computer can run",
+    "subtitle": "The model uai picks for each example computer, drawn to scale against its memory budget. The file, the buffers and the chat memory for its context must all fit.",
+    "legend": [
+     [
+      "file",
+      "Model file (the download)"
+     ],
+     [
+      "over",
+      "1 GB for compute buffers"
+     ],
+     [
+      "kv",
+      "Chat memory for the context"
+     ],
+     [
+      "left",
+      "Not used"
+     ]
+    ],
+    "rows": [
+     {
+      "computer": "Laptop 8 GB",
+      "detail": "No GPU, 60% of RAM",
+      "budget_gb": 4.8,
+      "overhead_gb": 1.0,
+      "kv_gb": 1.07,
+      "name": "Qwen3.5-4B-ARA-heresy-v2",
+      "facts": "Q4_K_M, 2.7 GB download, 32K context",
+      "size_gb": 2.7
+     },
+     {
+      "computer": "Laptop 16 GB",
+      "detail": "No GPU, 60% of RAM",
+      "budget_gb": 9.6,
+      "overhead_gb": 1.0,
+      "kv_gb": 1.61,
+      "name": "Apriel-1.6-15b-Thinker-Magic_alpha-decensored_MPOA",
+      "facts": "Q2_K, 5.6 GB download, 8K context",
+      "size_gb": 5.6
+     },
+     {
+      "computer": "RTX 3060 12 GB",
+      "detail": "GPU memory, 1 GB kept free",
+      "budget_gb": 11.0,
+      "overhead_gb": 1.0,
+      "kv_gb": 1.61,
+      "name": "Apriel-1.6-15b-Thinker-Magic_alpha-decensored_MPOA",
+      "facts": "Q3_K_M, 7.1 GB download, 8K context",
+      "size_gb": 7.1
+     },
+     {
+      "computer": "RTX 4090 24 GB",
+      "detail": "GPU memory, 1 GB kept free",
+      "budget_gb": 23.0,
+      "overhead_gb": 1.0,
+      "kv_gb": 2.18,
+      "name": "gemma-4-31B-it-heretic",
+      "facts": "Q4_K_M, 18.7 GB download, 16K context",
+      "size_gb": 18.7
+     },
+     {
+      "computer": "Mac 16 GB",
+      "detail": "75% of shared memory",
+      "budget_gb": 12.0,
+      "overhead_gb": 1.0,
+      "kv_gb": 0.38,
+      "name": "gemma-4-26B-A4B-it-ultra-uncensored-heretic",
+      "facts": "Q2_K, 10.6 GB download, 8K context",
+      "size_gb": 10.6
+     },
+     {
+      "computer": "Mac 32 GB",
+      "detail": "75% of shared memory",
+      "budget_gb": 24.0,
+      "overhead_gb": 1.0,
+      "kv_gb": 3.52,
+      "name": "gemma-4-31B-it-heretic",
+      "facts": "Q4_K_M, 18.7 GB download, 32K context",
+      "size_gb": 18.7
+     },
+     {
+      "computer": "Mac 64 GB",
+      "detail": "75% of shared memory",
+      "budget_gb": 48.0,
+      "overhead_gb": 1.0,
+      "kv_gb": 6.21,
+      "name": "gemma-4-31B-it-heretic",
+      "facts": "Q4_K_M, 18.7 GB download, 64K context",
+      "size_gb": 18.7
+     }
+    ],
+    "scale_max": 48,
+    "scale_step": 8,
+    "source": "The uai pick for each simulated computer, from the list of 103 computer models (UGI Leaderboard scores, Oct 2026)."
+   }
+  }
+ ]
+}
